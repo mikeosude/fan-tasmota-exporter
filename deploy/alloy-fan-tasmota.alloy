@@ -1,0 +1,14 @@
+prometheus.scrape "fan_tasmota_exporter" {
+  targets = [
+    {
+      "__address__" = "127.0.0.1:9817",
+      "job"         = "fan-tasmota-exporter",
+      "host"        = constants.hostname,
+      "site"        = "homelab",
+      "location"    = "rack",
+    },
+  ]
+
+  scrape_interval = "15s"
+  forward_to      = [prometheus.remote_write.mimir.receiver]
+}

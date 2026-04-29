@@ -1,0 +1,12 @@
+[Unit]
+Description=pigpio daemon
+After=network.target
+
+[Service]
+Type=forking
+ExecStart=/usr/local/bin/pigpiod
+ExecStop=/usr/local/bin/pigs pigpv
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

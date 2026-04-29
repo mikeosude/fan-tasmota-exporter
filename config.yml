@@ -1,0 +1,38 @@
+server:
+  listen: "0.0.0.0:9817"
+
+raspberry_pi:
+  fan_pwm_gpio: 18          # BCM GPIO18 / physical pin 12
+  fan_tach_gpio: 23         # BCM GPIO23 / physical pin 16
+  dht_gpio: 4               # BCM GPIO4  / physical pin 7
+  dht_type: "DHT22"         # DHT22/AM2302 or DHT11
+  pwm_frequency_hz: 25000   # Standard 4-wire PC fan PWM frequency
+  tach_pulses_per_rev: 2    # Most PC fans output 2 tach pulses per revolution
+
+fan:
+  default_duty_percent: 50
+  curve:
+    - temp_c: 25
+      duty_percent: 30
+    - temp_c: 30
+      duty_percent: 45
+    - temp_c: 35
+      duty_percent: 65
+    - temp_c: 40
+      duty_percent: 80
+    - temp_c: 45
+      duty_percent: 100
+
+tasmota:
+  enabled: true
+  name: "sonoff_s31"
+  ip: "10.10.0.195"
+  username: ""
+  password: ""
+  scrape_interval_seconds: 15
+
+labels:
+  site: "homelab"
+  device: "sensor-pi-zero"
+  location: "rack"
+  sensor_role: "validation"

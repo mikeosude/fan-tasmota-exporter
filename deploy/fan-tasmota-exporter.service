@@ -1,0 +1,16 @@
+[Unit]
+Description=Fan, DHT, and Tasmota Prometheus Exporter
+After=network-online.target pigpiod.service
+Wants=network-online.target
+Requires=pigpiod.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/fan-tasmota-exporter
+ExecStart=/opt/fan-tasmota-exporter/fan-tasmota-exporter --config /etc/fan-tasmota-exporter/config.yml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
